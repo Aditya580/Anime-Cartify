@@ -1,0 +1,33 @@
+/* Background fire gradient */
+.fire-bg {
+  background: linear-gradient(135deg, #ff8c00, #ffb000, #ff4500);
+  background-size: 400% 400%;
+  animation: fireGradient 8s ease infinite;
+}
+
+/* Gradient animation */
+@keyframes fireGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Fire click effect */
+.fire {
+  position: fixed;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(255,140,0,0.8) 0%, rgba(255,69,0,0.5) 70%, transparent 100%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: fireExpand 1s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes fireExpand {
+  to {
+    transform: translate(-50%, -50%) scale(3);
+    opacity: 0;
+  }
+}
