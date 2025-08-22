@@ -293,10 +293,10 @@ export default function Home() {
       <div className="mx-auto max-w-7xl px-6 py-5 flex items-center justify-between relative z-10">
         <div className="font-black tracking-widest text-xl">VX<span className="text-yellow-400">STUDIO</span></div>
         <nav className="hidden md:flex gap-8 text-sm text-white/80">
-          <a href="#" className="hover:text-white">Shop</a>
-          <a href="#" className="hover:text-white">Categories</a>
-          <a href="#" className="hover:text-white">About</a>
-          <a href="#" className="hover:text-white">Contact</a>
+          <a href="/products" className="hover:text-white">Shop</a>
+          <a href="/products" className="hover:text-white">Categories</a>
+          <a href="/products" className="hover:text-white">About</a>
+          <a href="/products" className="hover:text-white">Contact</a>
         </nav>
       </div>
 
@@ -555,15 +555,15 @@ export default function Home() {
           </div>
           <div className="text-sm space-y-2">
             <div className="font-bold text-white">Information</div>
-            <a href="#" className="block hover:text-white">Shipping</a>
-            <a href="#" className="block hover:text-white">Returns</a>
-            <a href="#" className="block hover:text-white">Support</a>
+            <a href="/products" className="block hover:text-white">Shipping</a>
+            <a href="/products" className="block hover:text-white">Returns</a>
+            <a href="/products" className="block hover:text-white">Support</a>
           </div>
           <div className="text-sm space-y-2">
             <div className="font-bold text-white">Follow</div>
-            <a href="#" className="block hover:text-white">Instagram</a>
-            <a href="#" className="block hover:text-white">Twitter/X</a>
-            <a href="#" className="block hover:text-white">YouTube</a>
+            <a href="/products" className="block hover:text-white">Instagram</a>
+            <a href="/products" className="block hover:text-white">Twitter/X</a>
+            <a href="/products" className="block hover:text-white">YouTube</a>
           </div>
         </div>
       </footer>
