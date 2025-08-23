@@ -27,36 +27,36 @@ export const statues = [
 ];
 
 export const toys = [
-  { id: "17", title: "Goku Action Toy", img: "/ty-1.jpg", button: "Buy Now" },
-  { id: "18", title: "Saiyan Battle Set", img: "/ty-2.jpg", button: "Buy Now" },
-  { id: "19", title: "Goku Plush Toy", img: "/ty-3.jpg", button: "Buy Now" },
-  { id: "20", title: "Dragon Ball Toy Set", img: "/ty-4.jpg", button: "Buy Now" },
-  { id: "21", title: "Goku Action Toy", img: "/ty-5.jpg", button: "Buy Now" },
-  { id: "22", title: "Saiyan Battle Set", img: "/ty-6.jpg", button: "Buy Now" },
-  { id: "23", title: "Goku Plush Toy", img: "/ty-7.jpg", button: "Buy Now" },
-  { id: "24", title: "Dragon Ball Toy Set", img: "/ty-8.jpg", button: "Buy Now" },
+  { id: "17", title: "Goku Action Toy", img: "/ty-1.jpg", button: "Buy Now", price: 1221 },
+  { id: "18", title: "Saiyan Battle Set", img: "/ty-2.jpg", button: "Buy Now", price: 135 },
+  { id: "19", title: "Goku Plush Toy", img: "/ty-3.jpg", button: "Buy Now", price: 1265 },
+  { id: "20", title: "Dragon Ball Toy Set", img: "/ty-4.jpg", button: "Buy Now", price: 1205 },
+  { id: "21", title: "Goku Action Toy", img: "/ty-5.jpg", button: "Buy Now", price: 1205 },
+  { id: "22", title: "Saiyan Battle Set", img: "/ty-6.jpg", button: "Buy Now", price: 1265 },
+  { id: "23", title: "Goku Plush Toy", img: "/ty-7.jpg", button: "Buy Now" , price: 1205},
+  { id: "24", title: "Dragon Ball Toy Set", img: "/ty-8.jpg", button: "Buy Now", price: 1205 },
 ];
 
 export const bedsheets = [
-  { id: "25", title: "Goku Bedsheet Set", img: "/by-1.jpg", button: "Buy Now" },
-  { id: "26", title: "Super Saiyan Bedsheet", img: "/by-2.jpg", button: "Buy Now" },
-  { id: "27", title: "Dragon Ball Z Sheet", img: "/by-3.jpg", button: "Buy Now" },
-  { id: "28", title: "Goku Ultra Bedsheet", img: "/by-4.jpg", button: "Buy Now" },
-  { id: "29", title: "Goku Bedsheet Set", img: "/by-5.jpg", button: "Buy Now" },
-  { id: "30", title: "Super Saiyan Bedsheet", img: "/by-6.jpg", button: "Buy Now" },
-  { id: "31", title: "Dragon Ball Z Sheet", img: "/by-7.jpg", button: "Buy Now" },
-  { id: "32", title: "Goku Ultra Bedsheet", img: "/by-8.jpg", button: "Buy Now" },
+  { id: "25", title: "Goku Bedsheet Set", img: "/by-1.jpg", button: "Buy Now", price: 1205 },
+  { id: "26", title: "Super Saiyan Bedsheet", img: "/by-2.jpg", button: "Buy Now", price: 1205 },
+  { id: "27", title: "Dragon Ball Z Sheet", img: "/by-3.jpg", button: "Buy Now", price: 1205 },
+  { id: "28", title: "Goku Ultra Bedsheet", img: "/by-4.jpg", button: "Buy Now", price: 1205 },
+  { id: "29", title: "Goku Bedsheet Set", img: "/by-5.jpg", button: "Buy Now", price: 120 },
+  { id: "30", title: "Super Saiyan Bedsheet", img: "/by-6.jpg", button: "Buy Now", price: 1205 },
+  { id: "31", title: "Dragon Ball Z Sheet", img: "/by-7.jpg", button: "Buy Now", price: 1221 },
+  { id: "32", title: "Goku Ultra Bedsheet", img: "/by-8.jpg", button: "Buy Now", price: 125 },
 ];
 
 export const keychains = [
-  { id: "33", title: "Goku Keychain", img: "/ky-1.jpg", button: "Buy Now" },
-  { id: "34", title: "Saiyan Keychain", img: "/ky-2.jpg", button: "Buy Now" },
-  { id: "35", title: "Dragon Ball Keychain", img: "/ky-3.jpg", button: "Buy Now" },
-  { id: "36", title: "Ultra Instinct Keychain", img: "/ky-4.jpg", button: "Buy Now" },
-  { id: "37", title: "Goku Keychain", img: "/ky-5.jpg", button: "Buy Now" },
-  { id: "38", title: "Saiyan Keychain", img: "/ky-6.jpg", button: "Buy Now" },
-  { id: "39", title: "Dragon Ball Keychain", img: "/ky-7.jpg", button: "Buy Now" },
-  { id: "40", title: "Ultra Instinct Keychain", img: "/ky-8.jpg", button: "Buy Now" },
+  { id: "33", title: "Goku Keychain", img: "/ky-1.jpg", button: "Buy Now", price: 344 },
+  { id: "34", title: "Saiyan Keychain", img: "/ky-2.jpg", button: "Buy Now", price: 154 },
+  { id: "35", title: "Dragon Ball Keychain", img: "/ky-3.jpg", button: "Buy Now", price: 120 },
+  { id: "36", title: "Ultra Instinct Keychain", img: "/ky-4.jpg", button: "Buy Now", price: 123 },
+  { id: "37", title: "Goku Keychain", img: "/ky-5.jpg", button: "Buy Now", price: 1290 },
+  { id: "38", title: "Saiyan Keychain", img: "/ky-6.jpg", button: "Buy Now" , price: 1205},
+  { id: "39", title: "Dragon Ball Keychain", img: "/ky-7.jpg", button: "Buy Now", price: 1205 },
+  { id: "40", title: "Ultra Instinct Keychain", img: "/ky-8.jpg", button: "Buy Now", price: 1205 },
 ];
 
 export const movies = [
