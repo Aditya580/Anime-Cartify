@@ -55,7 +55,7 @@ function Product() {
     { id: '22', title: 'Ultra Instinct Keychain', price: 150, img: null, video: '/ky4.mp4' },
     { id: '23', title: 'Vegeta Keychain', price: 132, img: '/ky-3.jpg', video: '/ky3.mp4' },
     { id: '24', title: 'Gohan Keychain', price: 148, img: null, video: '/ky6.mp4' },
-    { id: '25', title: 'Dragon Ball Z T-shirt 1', price: 200, img: null, video: '/mv5.mp4' },
+    { id: '25', title: 'Dragon Ball Z T-shirt 1', price: 200, img: null, video: '/mv3.mp4' },
     { id: '26', title: 'Dragon Ball Super Hoddie', price: 250, img:'https://i.pinimg.com/736x/2b/6f/f3/2b6ff3e613e158b83b8ed523419d26cd.jpg', video: null },
     { id: '27', title: 'Goku vs Frieza T-shirt', price: 220, img: 'https://i.pinimg.com/736x/5b/05/f7/5b05f77aa5760779977629d7568e2048.jpg', video: null },
     { id: '28', title: 'Battle of Gods T-shirt', price: 230, img:'https://i.pinimg.com/736x/1a/05/7a/1a057a0ef6b768269a06f0c9e98445b5.jpg', video: null },

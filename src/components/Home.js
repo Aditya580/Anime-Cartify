@@ -1,9 +1,9 @@
+
 import React, { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { useCart } from "../context/CartContext"; // Import useCart
+import { useCart } from "../context/CartContext";
 
-/* ---------- Data (unchanged) ---------- */
 export const products = [
   { id: "1", title: "Dragon Ball Z", img: "https://i.pinimg.com/1200x/d1/ec/56/d1ec56eaea2b1f7fb17834880083b383.jpg", button: "Download" },
   { id: "2", title: "Dragon Ball Super", img: "https://i.pinimg.com/736x/d5/b6/c6/d5b6c6ced728b13e831d8fe7fb3f56db.jpg", button: "Download" },
@@ -70,7 +70,6 @@ export const movies = [
   { id: "48", title: "Battle of Gods Movie", img: "/m-8.jpg", button: "Watch Now" },
 ];
 
-/* ---------- Small SVG Bits (unchanged) ---------- */
 const StarBurst = ({ className = "" }) => (
   <svg viewBox="0 0 60 60" className={className} fill="currentColor">
     <path d="M30 0l4.2 15 12.8-9.2-7.5 14.1 15.5 1.8-15 4.5 10.9 10L35 33.2 30 48 25 33.2 8.1 36.2l11-10-15-4.5 15.5-1.8L12.9 5.8 25.8 15 30 0z"/>
@@ -83,7 +82,6 @@ const Lightning = ({ className = "" }) => (
   </svg>
 );
 
-/* ---------- Components ---------- */
 const Spec = ({ label, value }) => (
   <div className="px-4 py-3 rounded-xl bg-white/10 backdrop-blur border border-white/20 shadow-lg">
     <div className="text-xs tracking-wider text-white/70">{label}</div>
@@ -91,15 +89,12 @@ const Spec = ({ label, value }) => (
   </div>
 );
 
-/* Make dots clickable + show selected ring */
 const ColorDot = ({ className = "", onClick, selected = false, label = "color" }) => (
   <button
     type="button"
     onClick={onClick}
     aria-label={`Set hero theme: ${label}`}
-    className={`w-5 h-5 rounded-full border border-white/30 shadow transition 
-                hover:scale-110 focus:outline-none focus:ring-2 focus:ring-white/60 
-                ${className} ${selected ? "ring-2 ring-white" : ""}`}
+    className={`w-5 h-5 rounded-full border border-white/30 shadow transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-white/60 ${className} ${selected ? "ring-2 ring-white" : ""}`}
   />
 );
 
@@ -107,17 +102,15 @@ const ComicCard = ({ p }) => (
   <motion.div
     whileHover={{ y: -6, rotate: -1 }}
     transition={{ type: "spring", stiffness: 350, damping: 18 }}
-    className="relative group bg-white rounded-2xl p-3 shadow-[0_20px_40px_rgba(0,0,0,0.25)] transform-gpu"
-    style={{ border: "2px solid #FFB000" }}
+    className="bg-white rounded-2xl p-3 shadow-lg border-2 border-[#FFB000]"
   >
-    <div className="absolute inset-0 rounded-2xl pointer-events-none shadow-[inset_0_0_0_4px_rgba(255,176,0,0.35)]"></div>
     <img src={p.img} alt={p.title} className="w-full h-40 object-cover rounded-xl" />
     <div className="mt-3 flex items-center justify-between">
       <p className="font-black text-gray-900 tracking-tight">{p.title}</p>
       <span className="text-xs font-bold bg-yellow-300 px-2 py-1 rounded-full">NEW</span>
     </div>
     <Link to={`/product/${p.id}`} className="mt-3 w-full block">
-      <button className="w-full font-extrabold tracking-wide bg-yellow-400 hover:bg-yellow-300 text-black rounded-xl py-2 transition">
+      <button className="w-full font-extrabold bg-yellow-400 hover:bg-yellow-300 text-black rounded-xl py-2 transition">
         {p.button}
       </button>
     </Link>
@@ -128,10 +121,8 @@ const GoodieCard = ({ p }) => (
   <motion.div
     whileHover={{ y: -6, scale: 1.03 }}
     transition={{ type: "spring", stiffness: 350, damping: 18 }}
-    className="relative group bg-white rounded-2xl overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.25)] transform-gpu"
-    style={{ border: "2px solid #FF8C00" }}
+    className="bg-white rounded-2xl overflow-hidden shadow-lg border-2 border-[#FF8C00]"
   >
-    <div className="absolute inset-0 rounded-2xl pointer-events-none shadow-[inset_0_0_0_4px_rgba(255,140,0,0.35)]"></div>
     <div className="w-full aspect-[4/3] overflow-hidden">
       <img src={p.img} alt={p.title} className="w-full h-full object-cover" />
     </div>
@@ -141,7 +132,7 @@ const GoodieCard = ({ p }) => (
         <span className="text-xs font-bold bg-orange-300 px-2 py-1 rounded-full">HOT</span>
       </div>
       <Link to={`/product/${p.id}`} className="mt-3 w-full block">
-        <button className="w-full font-extrabold tracking-wide bg-orange-400 hover:bg-orange-300 text-black rounded-xl py-2 transition">
+        <button className="w-full font-extrabold bg-orange-400 hover:bg-orange-300 text-black rounded-xl py-2 transition">
           {p.button}
         </button>
       </Link>
@@ -149,7 +140,6 @@ const GoodieCard = ({ p }) => (
   </motion.div>
 );
 
-/* ---------- THEME MAP FOR HERO ---------- */
 const HERO_THEMES = {
   gold: {
     sectionBg: "linear-gradient(135deg, #1f1402 0%, #0e0f12 60%)",
@@ -169,95 +159,71 @@ const HERO_THEMES = {
   },
 };
 
-/* ---------- Page ---------- */
 export default function Home() {
   const [loading, setLoading] = useState(true);
-  const [theme, setTheme] = useState("gold"); // default hero theme
+  const [theme, setTheme] = useState("gold");
   const cursorRef = useRef(null);
-  const { addToCart } = useCart(); // Use cart context
+  const { addToCart } = useCart();
 
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 3000);
+    const t = setTimeout(() => setLoading(false), 1000); // Reduced for better UX
     return () => clearTimeout(t);
   }, []);
 
   useEffect(() => {
-    if (loading) {
-      console.log("Skipping cursor effect setup: loading is true");
-      return;
-    }
+    if (loading) return;
 
     const cursorContainer = cursorRef.current;
-    if (!cursorContainer) {
-      console.warn("Cursor container not found. Ensure the ref is attached to the DOM.");
-      return;
-    }
+    if (!cursorContainer) return;
 
-    console.log("Cursor container found, setting up mousemove listener with z-index: 50");
     const particles = [];
-    const maxParticles = 20; // Limit particles for performance
+    const maxParticles = 10; // Reduced for performance
     let lastMouseX = 0;
     let lastMouseY = 0;
 
     const handleMouseMove = (e) => {
-      if (!cursorContainer) {
-        console.warn("Cursor container is null during mousemove");
-        return;
-      }
       const { clientX, clientY } = e;
-      // Relaxed throttle for more frequent particles
       const distance = Math.sqrt((clientX - lastMouseX) ** 2 + (clientY - lastMouseY) ** 2);
-      if (distance < 2) return;
+      if (distance < 5) return; // Increased threshold for fewer particles
       lastMouseX = clientX;
       lastMouseY = clientY;
 
-      // Create particle
-      const particle = document.createElement('div');
+      const particle = document.createElement("div");
       particle.className =
-        'absolute w-4 h-4 rounded-full bg-gradient-to-r from-yellow-300 to-orange-400 opacity-90 pointer-events-none shadow-[0_0_8px_rgba(255,165,0,0.8)]';
+        "absolute w-3 h-3 rounded-full bg-gradient-to-r from-yellow-300 to-orange-400 opacity-80 pointer-events-none shadow-sm";
       particle.style.left = `${clientX}px`;
       particle.style.top = `${clientY}px`;
-      particle.style.transform = 'translate(-50%, -50%)';
-      particle.style.zIndex = '50'; // Ensure particles are above images
+      particle.style.transform = "translate(-50%, -50%)";
+      particle.style.zIndex = "50";
       cursorContainer.appendChild(particle);
       particles.push(particle);
 
-      console.log(`Created particle at (${clientX}, ${clientY}), total particles: ${particles.length}, z-index: 50`);
-
-      // Animate particle
       particle.animate(
         [
-          { transform: 'translate(-50%, -50%) scale(1)', opacity: 0.9 },
-          { transform: `translate(-50%, -50%) scale(0.3) translate(${Math.random() * 30 - 15}px, ${Math.random() * 30 - 15}px)`, opacity: 0 },
+          { transform: "translate(-50%, -50%) scale(1)", opacity: 0.8 },
+          { transform: `translate(-50%, -50%) scale(0.3) translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px)`, opacity: 0 },
         ],
-        { duration: 600, easing: 'ease-out' }
+        { duration: 500, easing: "ease-out" }
       );
 
-      // Remove particle
       setTimeout(() => {
         particle.remove();
         particles.splice(particles.indexOf(particle), 1);
-        console.log(`Removed particle, remaining: ${particles.length}`);
-      }, 600);
+      }, 500);
 
-      // Clean up excess particles
       if (particles.length > maxParticles) {
         const oldParticle = particles.shift();
         oldParticle.remove();
-        console.log("Removed excess particle");
       }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove);
     return () => {
-      console.log("Cleaning up mousemove listener and particles");
-      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener("mousemove", handleMouseMove);
       particles.forEach((particle) => particle.remove());
-      particles.length = 0;
     };
-  }, [loading]); // Depend on loading state
+  }, [loading]);
 
-  // Define product for hero section's Goku figure
   const heroProduct = {
     id: "hero-goku",
     title: "Goku Action Figure",
@@ -268,101 +234,63 @@ export default function Home() {
   if (loading) {
     return (
       <div className="fixed inset-0 bg-[#0e0f12] flex flex-col items-center justify-center z-50">
-        <style>{`
-          .fire-container { width: 250px; height: 250px; animation: zoomIn 1.5s infinite alternate ease-in-out; }
-          .fire-image { width: 100%; height: 100%; object-fit: contain; }
-          @keyframes zoomIn { 0% { transform: scale(1); } 100% { transform: scale(1.15); } }
-        `}</style>
-        <div className="fire-container">
-          <img src="fire.gif" alt="Fire Animation" className="fire-image" />
+        <div className="w-64 h-64 animate-[zoomIn_1.5s_infinite_alternate_ease-in-out]">
+          <img src="/fire.gif" alt="Loading Animation" className="w-full h-full object-contain" />
         </div>
         <div className="mt-6 text-white font-bold text-2xl">Loading VXSTUDIO...</div>
+        <style>{`
+          @keyframes zoomIn { 0% { transform: scale(1); } 100% { transform: scale(1.15); } }
+        `}</style>
       </div>
     );
   }
 
   return (
     <div className="bg-[#0e0f12] text-white">
-      {/* Cursor Particle Container */}
-      <div
-        ref={cursorRef}
-        className="fixed inset-0 z-50 pointer-events-none"
-      ></div>
+      <div ref={cursorRef} className="fixed inset-0 z-50 pointer-events-none"></div>
 
       {/* NAV */}
       <div className="mx-auto max-w-7xl px-6 py-5 flex items-center justify-between relative z-10">
         <div className="font-black tracking-widest text-xl">VX<span className="text-yellow-400">STUDIO</span></div>
         <nav className="hidden md:flex gap-8 text-sm text-white/80">
-          <a href="/products" className="hover:text-white">Shop</a>
-          <a href="/products" className="hover:text-white">Categories</a>
-          <a href="/products" className="hover:text-white">About</a>
-          <a href="/products" className="hover:text-white">Contact</a>
+          <Link to="/products" className="hover:text-white">Shop</Link>
+          <Link to="/products" className="hover:text-white">Categories</Link>
+          <Link to="/about" className="hover:text-white">About</Link>
+          <Link to="/contact" className="hover:text-white">Contact</Link>
         </nav>
       </div>
 
-      {/* HERO (BG changes via theme) */}
-      <section
-        className="relative overflow-hidden transition-[background] duration-500"
-        style={{ background: HERO_THEMES[theme].sectionBg }}
-      >
-        {/* comic stars in bg */}
+      {/* HERO */}
+      <section className="relative overflow-hidden transition-[background] duration-500" style={{ background: HERO_THEMES[theme].sectionBg }}>
         <StarBurst className="absolute top-6 left-8 w-6 text-yellow-400/70" />
         <StarBurst className="absolute bottom-10 right-16 w-8 rotate-12 text-white/20" />
-
         <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-8 items-center px-6 py-14">
-          {/* Left - copy */}
           <div className="relative z-10">
             <h1 className="font-extrabold text-4xl sm:text-5xl leading-tight">
               DRAGON BALL Z <br />
               <span className="text-yellow-300">GOKU ACTION FIGURE</span>
             </h1>
-
             <div className="mt-3 text-sm text-white/70">⭐ 4.8 (2,056)</div>
-
             <p className="mt-4 text-white/80">
               This collectible Goku figure is crafted with premium materials and heroic detail.
               Built for display, battles, and bragging rights.
             </p>
-
             <div className="mt-6 grid grid-cols-3 gap-3 max-w-md">
               <Spec label="WEIGHT" value="0.75 KG" />
               <Spec label="MATERIAL" value="Rubber" />
               <Spec label="HEIGHT" value="25 CM" />
             </div>
-
-            {/* Color theme dots -> change HERO BG */}
             <div className="mt-6 flex items-center gap-4">
               <div className="text-3xl font-black">$100.55</div>
               <div className="flex items-center gap-2">
-                <ColorDot
-                  className="bg-yellow-400"
-                  label="gold"
-                  selected={theme === "gold"}
-                  onClick={() => setTheme("gold")}
-                />
-                <ColorDot
-                  className="bg-orange-500"
-                  label="orange"
-                  selected={theme === "orange"}
-                  onClick={() => setTheme("orange")}
-                />
-                <ColorDot
-                  className="bg-blue-500"
-                  label="blue"
-                  selected={theme === "blue"}
-                  onClick={() => setTheme("blue")}
-                />
-                <ColorDot
-                  className="bg-black"
-                  label="black"
-                  selected={theme === "black"}
-                  onClick={() => setTheme("black")}
-                />
+                <ColorDot className="bg-yellow-400" label="gold" selected={theme === "gold"} onClick={() => setTheme("gold")} />
+                <ColorDot className="bg-orange-500" label="orange" selected={theme === "orange"} onClick={() => setTheme("orange")} />
+                <ColorDot className="bg-blue-500" label="blue" selected={theme === "blue"} onClick={() => setTheme("blue")} />
+                <ColorDot className="bg-black" label="black" selected={theme === "black"} onClick={() => setTheme("black")} />
               </div>
             </div>
-
             <div className="mt-6 flex items-center gap-4">
-              <button className="px-7 py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold shadow-[0_12px_30px_rgba(255,193,7,0.45)]">
+              <button className="px-7 py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-extrabold shadow-lg">
                 BUY NOW
               </button>
               <motion.button
@@ -376,49 +304,29 @@ export default function Home() {
               </motion.button>
             </div>
           </div>
-
-          {/* Right - hex hero with theme-driven gradient */}
           <div className="relative h-[520px] lg:h-[600px] transform-gpu" style={{ perspective: "1200px" }}>
             <motion.div
               initial={{ rotateY: -15, y: 20, opacity: 0 }}
               animate={{ rotateY: 0, y: 0, opacity: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="absolute inset-0 mx-auto w-[85%] max-w-[560px] rounded-[36px] shadow-[0_40px_120px_rgba(255,165,0,0.45)]"
-              style={{
-                background: HERO_THEMES[theme].hexBg,
-                clipPath: "polygon(20% 0%,80% 0%,100% 50%,80% 100%,20% 100%,0% 50%)",
-                transition: "background 500ms ease",
-              }}
+              className="absolute inset-0 mx-auto w-[85%] max-w-[560px] rounded-[36px] shadow-lg"
+              style={{ background: HERO_THEMES[theme].hexBg, clipPath: "polygon(20% 0%,80% 0%,100% 50%,80% 100%,20% 100%,0% 50%)", transition: "background 500ms ease" }}
             />
-
-            {/* floating comic shards */}
-            <motion.div
-              className="absolute -left-6 top-16 text-yellow-300"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ repeat: Infinity, duration: 2 }}
-            >
+            <motion.div className="absolute -left-6 top-16 text-yellow-300" animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 2 }}>
               <Lightning className="w-24" />
             </motion.div>
-            <motion.div
-              className="absolute -right-4 bottom-16 text-yellow-300 rotate-180"
-              animate={{ y: [0, 10, 0] }}
-              transition={{ repeat: Infinity, duration: 2.2 }}
-            >
+            <motion.div className="absolute -right-4 bottom-16 text-yellow-300 rotate-180" animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 2.2 }}>
               <Lightning className="w-24" />
             </motion.div>
-
-            {/* Goku image */}
             <motion.img
               src="/goku-removebg-preview.png"
               alt="Goku Figure"
               initial={{ scale: 0.9, rotateX: 6, y: 20 }}
               animate={{ scale: 1, rotateX: 0, y: 0 }}
               transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.1 }}
-              className="relative z-10 mx-auto mt-8 w-[360px] lg:w-[420px] drop-shadow-[0_30px_60px_rgba(0,0,0,0.65)]"
+              className="relative z-10 mx-auto mt-8 w-[360px] lg:w-[420px] drop-shadow-lg"
               style={{ transformStyle: "preserve-3d" }}
             />
-
-            {/* slider dots mimic */}
             <div className="absolute right-6 top-1/2 -translate-y-1/2 z-20 space-y-2">
               {[0, 1, 2, 3].map((i) => (
                 <span key={i} className={`block w-2 h-2 rounded-full ${i === 1 ? "bg-white" : "bg-white/40"}`} />
@@ -426,23 +334,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-
-        {/* divider: black bar with brands */}
-        <div className="bg-black/80 border-y border-white/10">
-          <div className="mx-auto max-w-7xl px-6 py-5 flex flex-wrap items-center justify-between gap-6 text-white/60">
-            <span>Netlify</span>
-            <span>Black Dragon</span>
-            <span>W. Foundation</span>
-            <span>Oracle</span>
-            <span>Ogilvy</span>
-          </div>
-        </div>
       </section>
-
-      {/* Lightning divider */}
-      <div className="relative">
-        <Lightning className="w-full h-10 text-yellow-400/90" />
-      </div>
 
       {/* POPULAR COMICS */}
       <section className="relative bg-gradient-to-b from-[#FFB000] to-[#FF8C00] py-12">
@@ -451,14 +343,12 @@ export default function Home() {
             <span className="text-white/90">POPULAR COMICS</span>
             <StarBurst className="w-5 text-white/80" />
           </h2>
-
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {products.map((p, i) => (
-              <ComicCard key={i} p={p} />
+            {products.map((p) => (
+              <ComicCard key={p.id} p={p} />
             ))}
           </div>
         </div>
-        <div className="absolute -top-6 left-0 right-0 h-6 bg-white rounded-t-[24px]" />
       </section>
 
       {/* GOKU'S GOODIES */}
@@ -479,13 +369,19 @@ export default function Home() {
       {/* Statues */}
       <section className="relative bg-gradient-to-b from-[#FF8C00] to-[#FFB000] py-12">
         <div className="mx-auto max-w-7xl px-6">
-          <motion.h3 initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}
-            className="text-3xl font-black tracking-wide mb-6 flex items-center gap-3">
+          <motion.h3
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-black tracking-wide mb-6 flex items-center gap-3"
+          >
             <span className="text-white/90">STATUES</span>
             <Lightning className="w-8 text-white/80" />
           </motion.h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {statues.map((p, i) => (<GoodieCard key={i} p={p} />))}
+            {statues.map((p) => (
+              <GoodieCard key={p.id} p={p} />
+            ))}
           </div>
         </div>
       </section>
@@ -493,13 +389,19 @@ export default function Home() {
       {/* Toys */}
       <section className="relative bg-gradient-to-b from-[#FFB000] to-[#FF8C00] py-12">
         <div className="mx-auto max-w-7xl px-6">
-          <motion.h3 initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}
-            className="text-3xl font-black tracking-wide mb-6 flex items-center gap-3">
+          <motion.h3
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-black tracking-wide mb-6 flex items-center gap-3"
+          >
             <span className="text-white/90">TOYS</span>
             <StarBurst className="w-5 text-white/80" />
           </motion.h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {toys.map((p, i) => (<GoodieCard key={i} p={p} />))}
+            {toys.map((p) => (
+              <GoodieCard key={p.id} p={p} />
+            ))}
           </div>
         </div>
       </section>
@@ -507,13 +409,19 @@ export default function Home() {
       {/* Bedsheets */}
       <section className="relative bg-gradient-to-b from-[#FF8C00] to-[#FFB000] py-12">
         <div className="mx-auto max-w-7xl px-6">
-          <motion.h3 initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}
-            className="text-3xl font-black tracking-wide mb-6 flex items-center gap-3">
+          <motion.h3
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-black tracking-wide mb-6 flex items-center gap-3"
+          >
             <span className="text-white/90">BEDSHEETS</span>
             <Lightning className="w-8 text-white/80" />
           </motion.h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {bedsheets.map((p, i) => (<GoodieCard key={i} p={p} />))}
+            {bedsheets.map((p) => (
+              <GoodieCard key={p.id} p={p} />
+            ))}
           </div>
         </div>
       </section>
@@ -521,13 +429,19 @@ export default function Home() {
       {/* Keychains */}
       <section className="relative bg-gradient-to-b from-[#FFB000] to-[#FF8C00] py-12">
         <div className="mx-auto max-w-7xl px-6">
-          <motion.h3 initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}
-            className="text-3xl font-black tracking-wide mb-6 flex items-center gap-3">
+          <motion.h3
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-black tracking-wide mb-6 flex items-center gap-3"
+          >
             <span className="text-white/90">KEYCHAINS</span>
             <StarBurst className="w-5 text-white/80" />
           </motion.h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {keychains.map((p, i) => (<GoodieCard key={i} p={p} />))}
+            {keychains.map((p) => (
+              <GoodieCard key={p.id} p={p} />
+            ))}
           </div>
         </div>
       </section>
@@ -535,13 +449,19 @@ export default function Home() {
       {/* Movies */}
       <section className="relative bg-gradient-to-b from-[#FF8C00] to-[#FFB000] py-12">
         <div className="mx-auto max-w-7xl px-6">
-          <motion.h3 initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}
-            className="text-3xl font-black tracking-wide mb-6 flex items-center gap-3">
+          <motion.h3
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-black tracking-wide mb-6 flex items-center gap-3"
+          >
             <span className="text-white/90">MOVIES</span>
             <Lightning className="w-8 text-white/80" />
           </motion.h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {movies.map((p, i) => (<GoodieCard key={i} p={p} />))}
+            {movies.map((p) => (
+              <GoodieCard key={p.id} p={p} />
+            ))}
           </div>
         </div>
       </section>
@@ -555,15 +475,15 @@ export default function Home() {
           </div>
           <div className="text-sm space-y-2">
             <div className="font-bold text-white">Information</div>
-            <a href="/products" className="block hover:text-white">Shipping</a>
-            <a href="/products" className="block hover:text-white">Returns</a>
-            <a href="/products" className="block hover:text-white">Support</a>
+            <Link to="/shipping" className="block hover:text-white">Shipping</Link>
+            <Link to="/returns" className="block hover:text-white">Returns</Link>
+            <Link to="/support" className="block hover:text-white">Support</Link>
           </div>
           <div className="text-sm space-y-2">
             <div className="font-bold text-white">Follow</div>
-            <a href="/products" className="block hover:text-white">Instagram</a>
-            <a href="/products" className="block hover:text-white">Twitter/X</a>
-            <a href="/products" className="block hover:text-white">YouTube</a>
+            <Link to="/instagram" className="block hover:text-white">Instagram</Link>
+            <Link to="/twitter" className="block hover:text-white">Twitter/X</Link>
+            <Link to="/youtube" className="block hover:text-white">YouTube</Link>
           </div>
         </div>
       </footer>
