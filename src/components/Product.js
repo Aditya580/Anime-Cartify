@@ -1,36 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 import toast from 'react-hot-toast';
 
 function Product() {
   const { addToCart } = useCart();
-  const navigate = useNavigate();
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    setProducts(simulatedProducts);
-  }, []);
-
-  const handleAddToCart = (product) => {
-    addToCart(product);
-    toast.success(`${product.title} added to cart!`, {
-      style: {
-        background: '#FFB000',
-        color: '#000',
-        fontWeight: 'bold',
-        borderRadius: '8px',
-      },
-      iconTheme: {
-        primary: '#000',
-        secondary: '#FFF',
-      },
-    });
-  };
-
-  // Simulated product data
-  const simulatedProducts = [
+  const [products] = useState([
     { id: '1', title: 'Super Saiyan Goku Statue', price: 150, img: '/st-1.jpg', video: '/s2.mp4' },
     { id: '2', title: 'Ultra Instinct Goku Statue', price: 180, img: '/st-7.jpg', video: null },
     { id: '3', title: 'Kid Goku Statue', price: 120, img: null, video: '/s1.mp4' },
@@ -56,15 +32,49 @@ function Product() {
     { id: '23', title: 'Vegeta Keychain', price: 132, img: '/ky-3.jpg', video: '/ky3.mp4' },
     { id: '24', title: 'Gohan Keychain', price: 148, img: null, video: '/ky6.mp4' },
     { id: '25', title: 'Dragon Ball Z T-shirt 1', price: 200, img: null, video: '/mv3.mp4' },
-    { id: '26', title: 'Dragon Ball Super Hoddie', price: 250, img:'https://i.pinimg.com/736x/2b/6f/f3/2b6ff3e613e158b83b8ed523419d26cd.jpg', video: null },
+    { id: '26', title: 'Dragon Ball Super Hoddie', price: 250, img: 'https://i.pinimg.com/736x/2b/6f/f3/2b6ff3e613e158b83b8ed523419d26cd.jpg', video: null },
     { id: '27', title: 'Goku vs Frieza T-shirt', price: 220, img: 'https://i.pinimg.com/736x/5b/05/f7/5b05f77aa5760779977629d7568e2048.jpg', video: null },
-    { id: '28', title: 'Battle of Gods T-shirt', price: 230, img:'https://i.pinimg.com/736x/1a/05/7a/1a057a0ef6b768269a06f0c9e98445b5.jpg', video: null },
+    { id: '28', title: 'Battle of Gods T-shirt', price: 230, img: 'https://i.pinimg.com/736x/1a/05/7a/1a057a0ef6b768269a06f0c9e98445b5.jpg', video: null },
     { id: '29', title: 'Dragon OverSize(M,L,XL,XXl)', price: 240, img: null, video: '/mv5.mp4' },
-    { id: '30', title: 'Broly Inspo Hoddie', price: 26, img:'https://i.pinimg.com/736x/bc/23/ad/bc23ad910963cc41313efe97c16f740c.jpg', video: null },
-  ];
+    { id: '30', title: 'Broly Inspo Hoddie', price: 26, img: 'https://i.pinimg.com/736x/bc/23/ad/bc23ad910963cc41313efe97c16f740c.jpg', video: null },
+  ]);
+
+  const handleAddToCart = (product) => {
+    addToCart(product);
+    toast.success(`${product.title} added to cart!`, {
+      style: {
+        background: '#FFB000',
+        color: '#000',
+        fontWeight: 'bold',
+        borderRadius: '8px',
+      },
+      iconTheme: {
+        primary: '#000',
+        secondary: '#FFF',
+      },
+    });
+  };
 
   return (
     <div className="bg-[#0e0f12] text-white min-h-screen">
+      {/* Global Styles for Fire Glow */}
+      <style>{`
+        .fire-glow {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          background: radial-gradient(circle, rgba(255, 165, 0, 0.8) 0%, rgba(255, 215, 0, 0) 70%);
+          transform: translate(-50%, -50%);
+          animation: fireGlow 1.5s infinite alternate;
+        }
+        @keyframes fireGlow {
+          0% { width: 0; height: 0; opacity: 0.6; }
+          100% { width: 200%; height: 200%; opacity: 0; }
+        }
+      `}</style>
+
       {/* Header Section */}
       <section className="py-12">
         <h2 className="text-4xl font-black text-center text-yellow-300 mb-10 flex items-center justify-center gap-3">
@@ -114,7 +124,11 @@ function Product() {
                       alt={product.title}
                       className="w-full h-full object-cover rounded-xl"
                     />
-                  ) : null}
+                  ) : (
+                    <div className="w-full h-full bg-gray-700 rounded-xl flex items-center justify-center text-gray-400">
+                      No Media
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent rounded-xl"></div>
                 </div>
                 <h3 className="text-xl font-bold mt-4 text-yellow-300">{product.title}</h3>
@@ -128,22 +142,6 @@ function Product() {
                   transition={{ duration: 0.3 }}
                 >
                   <span className="relative z-10">Add to Cart</span>
-                  <style>{`
-                    .fire-glow {
-                      position: absolute;
-                      top: 50%;
-                      left: 50%;
-                      width: 0;
-                      height: 0;
-                      background: radial-gradient(circle, rgba(255, 165, 0, 0.8) 0%, rgba(255, 215, 0, 0) 70%);
-                      transform: translate(-50%, -50%);
-                      animation: fireGlow 1.5s infinite alternate;
-                    }
-                    @keyframes fireGlow {
-                      0% { width: 0; height: 0; opacity: 0.6; }
-                      100% { width: 200%; height: 200%; opacity: 0; }
-                    }
-                  `}</style>
                   <div className="fire-glow"></div>
                 </motion.button>
               </motion.li>
@@ -191,7 +189,11 @@ function Product() {
                       alt={product.title}
                       className="w-full h-full object-cover rounded-xl"
                     />
-                  ) : null}
+                  ) : (
+                    <div className="w-full h-full bg-gray-700 rounded-xl flex items-center justify-center text-gray-400">
+                      No Media
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent rounded-xl"></div>
                 </div>
                 <h3 className="text-xl font-bold mt-4 text-yellow-300">{product.title}</h3>
@@ -205,22 +207,6 @@ function Product() {
                   transition={{ duration: 0.3 }}
                 >
                   <span className="relative z-10">Add to Cart</span>
-                  <style>{`
-                    .fire-glow {
-                      position: absolute;
-                      top: 50%;
-                      left: 50%;
-                      width: 0;
-                      height: 0;
-                      background: radial-gradient(circle, rgba(255, 165, 0, 0.8) 0%, rgba(255, 215, 0, 0) 70%);
-                      transform: translate(-50%, -50%);
-                      animation: fireGlow 1.5s infinite alternate;
-                    }
-                    @keyframes fireGlow {
-                      0% { width: 0; height: 0; opacity: 0.6; }
-                      100% { width: 200%; height: 200%; opacity: 0; }
-                    }
-                  `}</style>
                   <div className="fire-glow"></div>
                 </motion.button>
               </motion.li>
@@ -268,7 +254,11 @@ function Product() {
                       alt={product.title}
                       className="w-full h-full object-cover rounded-xl"
                     />
-                  ) : null}
+                  ) : (
+                    <div className="w-full h-full bg-gray-700 rounded-xl flex items-center justify-center text-gray-400">
+                      No Media
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent rounded-xl"></div>
                 </div>
                 <h3 className="text-xl font-bold mt-4 text-yellow-300">{product.title}</h3>
@@ -282,22 +272,6 @@ function Product() {
                   transition={{ duration: 0.3 }}
                 >
                   <span className="relative z-10">Add to Cart</span>
-                  <style>{`
-                    .fire-glow {
-                      position: absolute;
-                      top: 50%;
-                      left: 50%;
-                      width: 0;
-                      height: 0;
-                      background: radial-gradient(circle, rgba(255, 165, 0, 0.8) 0%, rgba(255, 215, 0, 0) 70%);
-                      transform: translate(-50%, -50%);
-                      animation: fireGlow 1.5s infinite alternate;
-                    }
-                    @keyframes fireGlow {
-                      0% { width: 0; height: 0; opacity: 0.6; }
-                      100% { width: 200%; height: 200%; opacity: 0; }
-                    }
-                  `}</style>
                   <div className="fire-glow"></div>
                 </motion.button>
               </motion.li>
@@ -345,7 +319,11 @@ function Product() {
                       alt={product.title}
                       className="w-full h-full object-cover rounded-xl"
                     />
-                  ) : null}
+                  ) : (
+                    <div className="w-full h-full bg-gray-700 rounded-xl flex items-center justify-center text-gray-400">
+                      No Media
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent rounded-xl"></div>
                 </div>
                 <h3 className="text-xl font-bold mt-4 text-yellow-300">{product.title}</h3>
@@ -359,22 +337,6 @@ function Product() {
                   transition={{ duration: 0.3 }}
                 >
                   <span className="relative z-10">Add to Cart</span>
-                  <style>{`
-                    .fire-glow {
-                      position: absolute;
-                      top: 50%;
-                      left: 50%;
-                      width: 0;
-                      height: 0;
-                      background: radial-gradient(circle, rgba(255, 165, 0, 0.8) 0%, rgba(255, 215, 0, 0) 70%);
-                      transform: translate(-50%, -50%);
-                      animation: fireGlow 1.5s infinite alternate;
-                    }
-                    @keyframes fireGlow {
-                      0% { width: 0; height: 0; opacity: 0.6; }
-                      100% { width: 200%; height: 200%; opacity: 0; }
-                    }
-                  `}</style>
                   <div className="fire-glow"></div>
                 </motion.button>
               </motion.li>
@@ -422,7 +384,11 @@ function Product() {
                       alt={product.title}
                       className="w-full h-full object-cover rounded-xl"
                     />
-                  ) : null}
+                  ) : (
+                    <div className="w-full h-full bg-gray-700 rounded-xl flex items-center justify-center text-gray-400">
+                      No Media
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent rounded-xl"></div>
                 </div>
                 <h3 className="text-xl font-bold mt-4 text-yellow-300">{product.title}</h3>
@@ -436,22 +402,6 @@ function Product() {
                   transition={{ duration: 0.3 }}
                 >
                   <span className="relative z-10">Add to Cart</span>
-                  <style>{`
-                    .fire-glow {
-                      position: absolute;
-                      top: 50%;
-                      left: 50%;
-                      width: 0;
-                      height: 0;
-                      background: radial-gradient(circle, rgba(255, 165, 0, 0.8) 0%, rgba(255, 215, 0, 0) 70%);
-                      transform: translate(-50%, -50%);
-                      animation: fireGlow 1.5s infinite alternate;
-                    }
-                    @keyframes fireGlow {
-                      0% { width: 0; height: 0; opacity: 0.6; }
-                      100% { width: 200%; height: 200%; opacity: 0; }
-                    }
-                  `}</style>
                   <div className="fire-glow"></div>
                 </motion.button>
               </motion.li>
@@ -460,7 +410,7 @@ function Product() {
         </div>
       </section>
 
-      {/* Footer Placeholder */}
+      {/* Footer */}
       <footer className="py-8 bg-black text-white/70 text-center">
         <p>© 2025 VXSTUDIO. All rights reserved.</p>
       </footer>
